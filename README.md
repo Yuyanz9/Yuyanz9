@@ -24,10 +24,11 @@
 
 ### 📜 資格
 
-- GitHub Foundations
-- Azure AI Fundamentals
 - Azure Virtual Desktop Specialty
 - Azure Solutions Architect Expert
+- GitHub Foundations(GH-900)
+- GitHub Copilot(GH-300)
+- Azure AI Fundamentals
 - Azure Administrator Associate
 - Azure Fundamentals
 - Tableau Desktop Specialist
