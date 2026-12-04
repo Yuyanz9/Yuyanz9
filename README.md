@@ -70,20 +70,19 @@
 <!-- CONNPASS-UPCOMING:START -->
 | Date | Event | Community |
 |------|-------|-----------|
-| 2026-11-09 | [ゆるよな Gh-CUG #08](https://gh-cug.connpass.com/event/408363/) | [GitHub Copilot User Group Japan](https://gh-cug.connpass.com/) |
-| 2026-11-13 | [YonaYona Beginner Talk Night](https://yonayona.connpass.com/event/410647/) | [YonaYona Azure Club](https://yonayona.connpass.com/) |
-| 2026-12-03 | [YonaYona Special Night with James Montemagno](https://yonayona.connpass.com/event/408643/) | [YonaYona Azure Club](https://yonayona.connpass.com/) |
 | 2026-12-12 | [AI駆動開発勉強会 福岡支部 第2回](https://aid.connpass.com/event/407484/) | [AI駆動開発(AI-Driven Development)](https://aid.connpass.com/) |
+| 2026-12-14 | [YonaYona Infra Night](https://yonayona.connpass.com/event/413235/) | [YonaYona Azure Club](https://yonayona.connpass.com/) |
+| 2026-12-29 | [YonaYona 2026年を振り返る会](https://yonayona.connpass.com/event/414933/) | [YonaYona Azure Club](https://yonayona.connpass.com/) |
 <!-- CONNPASS-UPCOMING:END -->
 
 ### 📝 Recent Blog Posts
 
 <!-- BLOG-POST-LIST:START -->
+- [Microsoft Copilotへのダメ出しを、次の仕事に活かす仕組みがとてもよかった](https://qiita.com/yuyanz/items/157311f02ee40910fc22)
+- [Microsoft 365 Copilotで Skill が使えない環境でも無理くり Skill を使ったろうやないか！](https://qiita.com/yuyanz/items/293c2da6563e53cce85d)
+- [【朗報】Microsoft 365 CopilotがOneDriveのファイルを直接編集できるようになってた！CoworkなしでGitHub Copilotみたいに使える件](https://qiita.com/yuyanz/items/c3bb4801c105d96fa79d)
 - [【M365 Copilot】自由にツールを使えない現場で始めるちょいRPA](https://qiita.com/yuyanz/items/5c96232d188ecfb2544b)
 - [【M365 Copilot】GitHub Copilotで気づいた「AIとの付き合い方」は、M365でも同じだった](https://qiita.com/yuyanz/items/fd44da66ebb8860d0750)
-- [【M365 Copilot】Teamsでチャットするだけで進捗管理ができた話](https://qiita.com/yuyanz/items/5d2087dd5500d0689d7e)
-- [Azure Virtual Desktop（AVD）のコストを抑える7つの方法](https://qiita.com/yuyanz/items/236df61c2b9a890c481c)
-- [【Microsoft Entra Connect】テナント名・UPN・通信要件の整理](https://qiita.com/yuyanz/items/ecb102630e0e54daaba2)
 <!-- BLOG-POST-LIST:END -->
 
 #### 📚 Recent Archive
@@ -91,6 +90,10 @@
 <!-- CONNPASS-ARCHIVE:START -->
 | Date | Event | Community | 資料 |
 |------|-------|-----------|------|
+| 2026-12-03 | [YonaYona Special Night with James Montemagno](https://yonayona.connpass.com/event/408643/) | [YonaYona Azure Club](https://yonayona.connpass.com/) | - |
+| 2026-11-26 | [YonaYona Ignite ＆ Universe Night](https://yonayona.connpass.com/event/411879/) | [YonaYona Azure Club](https://yonayona.connpass.com/) | - |
+| 2026-11-13 | [YonaYona Beginner Talk Night](https://yonayona.connpass.com/event/410647/) | [YonaYona Azure Club](https://yonayona.connpass.com/) | - |
+| 2026-11-09 | [ゆるよな Gh-CUG #08](https://gh-cug.connpass.com/event/408363/) | [GitHub Copilot User Group Japan](https://gh-cug.connpass.com/) | - |
 | 2026-10-31 | [GitHub Copilot Dev Days 2026 at Osaka](https://gh-cug.connpass.com/event/410145/) | [GitHub Copilot User Group Japan](https://gh-cug.connpass.com/) | - |
 | 2026-10-22 | [YonaAz × GH-CUG コラボ会 - GitHub Copilot Night](https://yonayona.connpass.com/event/407635/) | [YonaYona Azure Club](https://yonayona.connpass.com/) | - |
 | 2026-10-17 | [GitHub Dev Days in Fukuoka](https://yonayona.connpass.com/event/406122/) | [YonaYona Azure Club](https://yonayona.connpass.com/) | - |
