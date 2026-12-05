@@ -17,7 +17,7 @@ const MAX_QIITA_POSTS = Number.parseInt(process.env.MAX_QIITA_POSTS ?? "5", 10);
 const API_BASE_URL = "https://connpass.com/api/v2";
 const API_PAGE_SIZE = 100;
 const JST_TIME_ZONE = "Asia/Tokyo";
-const API_REQUEST_INTERVAL_MS = 1100;
+const API_REQUEST_INTERVAL_MS = 12_000;
 const DOCSWELL_MATCH_WINDOW_DAYS = 7;
 const MATERIAL_LINK_LABEL = "資料";
 const MATERIAL_EMPTY_CELL = "-";
@@ -27,7 +27,11 @@ const QIITA_PROFILE_API_URL = buildQiitaProfileApiUrl();
 const QIITA_ITEMS_API_URL = buildQiitaItemsApiUrl();
 const CONNPASS_MANAGED_PROFILE_URL = buildConnpassManagedProfileUrl(1);
 
+const API_MAX_RETRIES = 5;
+
 let lastRequestAt = 0;
+let connpassRequestQueue = Promise.resolve();
+let connpassRateLimitError = null;
 
 async function main() {
     const readme = await readFile(README_PATH, "utf8");
@@ -38,39 +42,60 @@ async function main() {
         loadManualConfig(),
     ]);
     const manualEvents = manualConfig.events;
-    const managedProfileSnapshot = FIXTURE_FILE ? null : await fetchConnpassManagedProfileSnapshot();
-    const { presenterEvents, managedEvents } = FIXTURE_FILE
-        ? await loadFixture(FIXTURE_FILE)
-        : await fetchConnpassEvents(materialCatalog, managedProfileSnapshot);
-    const managedEventCount = resolveManagedEventCount(managedEvents, manualEvents, managedProfileSnapshot);
+    let connpassAvailable = true;
+    let presenterEvents = [];
+    let managedEvents = [];
+    let managedEventCount = 0;
+    let upcomingEventCount = 0;
+    let archivedEventCount = 0;
 
-    const syncedEvents = mergeEvents(presenterEvents, managedEvents, manualEvents);
-    const events = attachMaterials(
-        mergeNormalizedEvents(existingReadmeEvents, syncedEvents),
-        materialCatalog,
-        manualConfig.materials,
-    );
-    const { upcomingEvents, archivedEvents } = splitEvents(events, new Date());
-    const profileStats = {
-        articleCount: qiitaCatalog.totalPosts,
-        materialCount: materialCatalog.totalMaterials,
-        managedEventCount,
-    };
+    try {
+        const managedProfileSnapshot = FIXTURE_FILE ? null : await fetchConnpassManagedProfileSnapshot();
+        ({ presenterEvents, managedEvents } = FIXTURE_FILE
+            ? await loadFixture(FIXTURE_FILE)
+            : await fetchConnpassEvents(materialCatalog, managedProfileSnapshot));
+        managedEventCount = resolveManagedEventCount(managedEvents, manualEvents, managedProfileSnapshot);
+    } catch (error) {
+        if (error?.statusCode !== 429) {
+            throw error;
+        }
 
-    const updatedReadme = replaceSection(
-        replaceSection(
-            replaceSection(readme, "BLOG-POST-LIST", renderBlogPostList(qiitaCatalog.recentPosts)),
-            "ABOUT-ME-STATS",
-            renderAboutMeStats(profileStats),
-        ),
-        "CONNPASS-UPCOMING",
-        renderTable(upcomingEvents, "No upcoming connpass events found.", { includeMaterials: false }),
-    );
-    const finalizedReadme = replaceSection(
-        updatedReadme,
-        "CONNPASS-ARCHIVE",
-        renderTable(archivedEvents, "No archived connpass events found."),
-    );
+        connpassAvailable = false;
+        console.warn(
+            `connpass API remained rate limited after retries; keeping existing Connpass sections in ${path.relative(process.cwd(), README_PATH)}.`,
+        );
+    }
+
+    let updatedReadme = replaceSection(readme, "BLOG-POST-LIST", renderBlogPostList(qiitaCatalog.recentPosts));
+
+    if (connpassAvailable) {
+        const syncedEvents = mergeEvents(presenterEvents, managedEvents, manualEvents);
+        const events = attachMaterials(
+            mergeNormalizedEvents(existingReadmeEvents, syncedEvents),
+            materialCatalog,
+            manualConfig.materials,
+        );
+        const { upcomingEvents, archivedEvents } = splitEvents(events, new Date());
+        upcomingEventCount = upcomingEvents.length;
+        archivedEventCount = archivedEvents.length;
+        const profileStats = {
+            articleCount: qiitaCatalog.totalPosts,
+            materialCount: materialCatalog.totalMaterials,
+            managedEventCount,
+        };
+
+        updatedReadme = replaceSection(
+            replaceSection(
+                replaceSection(updatedReadme, "ABOUT-ME-STATS", renderAboutMeStats(profileStats)),
+                "CONNPASS-UPCOMING",
+                renderTable(upcomingEvents, "No upcoming connpass events found.", { includeMaterials: false }),
+            ),
+            "CONNPASS-ARCHIVE",
+            renderTable(archivedEvents, "No archived connpass events found."),
+        );
+    }
+
+    const finalizedReadme = updatedReadme;
 
     if (finalizedReadme === readme) {
         console.log("README is already up to date.");
@@ -78,9 +103,10 @@ async function main() {
     }
 
     await writeFile(README_PATH, finalizedReadme, "utf8");
-    console.log(
-        `Updated ${path.relative(process.cwd(), README_PATH)} with ${qiitaCatalog.recentPosts.length} blog posts, ${upcomingEvents.length} upcoming events, and ${archivedEvents.length} archived events.`,
-    );
+    const connpassSummary = connpassAvailable
+        ? `, ${upcomingEventCount} upcoming events, and ${archivedEventCount} archived events`
+        : "; existing Connpass sections retained";
+    console.log(`Updated ${path.relative(process.cwd(), README_PATH)} with ${qiitaCatalog.recentPosts.length} blog posts${connpassSummary}.`);
 }
 
 async function loadManualConfig() {
@@ -296,31 +322,82 @@ async function fetchPaginatedEvents(buildUrl) {
     return events;
 }
 
-async function requestConnpassJson(url, retryCount = 0) {
-    const now = Date.now();
-    const waitMs = Math.max(0, API_REQUEST_INTERVAL_MS - (now - lastRequestAt));
+// Callers run in parallel (Promise.all), so requests are chained to keep the rate limit.
+function requestConnpassJson(url) {
+    const request = connpassRequestQueue.then(() => {
+        if (connpassRateLimitError) {
+            throw connpassRateLimitError;
+        }
 
-    if (waitMs > 0) {
-        await sleep(waitMs);
-    }
-
-    const response = await fetch(url, {
-        headers: {
-            "User-Agent": "Yuyanz9-README-Connpass-Sync",
-            "X-API-Key": CONNPASS_API_KEY,
-        },
+        return requestConnpassJsonWithRetry(url);
     });
+    connpassRequestQueue = request.catch(() => {});
+    return request;
+}
 
-    lastRequestAt = Date.now();
+async function requestConnpassJsonWithRetry(url) {
+    for (let attempt = 0; ; attempt += 1) {
+        const waitMs = Math.max(0, API_REQUEST_INTERVAL_MS - (Date.now() - lastRequestAt));
 
-    if (response.status === 429 && retryCount < 2) {
-        await sleep(API_REQUEST_INTERVAL_MS * (retryCount + 1));
-        return requestConnpassJson(url, retryCount + 1);
+        if (waitMs > 0) {
+            await sleep(waitMs);
+        }
+
+        const response = await fetch(url, {
+            headers: {
+                "User-Agent": "Yuyanz9-README-Connpass-Sync",
+                "X-API-Key": CONNPASS_API_KEY,
+            },
+        });
+
+        lastRequestAt = Date.now();
+
+        if (response.status === 429 && attempt < API_MAX_RETRIES) {
+            const backoffMs = getRetryAfterDelay(response, attempt);
+            console.warn(`connpass API rate limited (429). Retrying in ${backoffMs}ms...`);
+            await response.body?.cancel();
+            await sleep(backoffMs);
+            continue;
+        }
+
+        try {
+            return await parseConnpassResponse(response);
+        } catch (error) {
+            if (response.status === 429) {
+                connpassRateLimitError = error;
+            }
+
+            throw error;
+        }
+    }
+}
+
+function getRetryAfterDelay(response, attempt) {
+    const retryAfter = response.headers.get("retry-after")?.trim();
+
+    if (retryAfter) {
+        const retryAfterSeconds = Number(retryAfter);
+
+        if (Number.isFinite(retryAfterSeconds) && retryAfterSeconds >= 0) {
+            return retryAfterSeconds * 1000;
+        }
+
+        const retryAfterDate = Date.parse(retryAfter);
+
+        if (Number.isFinite(retryAfterDate)) {
+            return Math.max(0, retryAfterDate - Date.now());
+        }
     }
 
+    return API_REQUEST_INTERVAL_MS * 2 ** (attempt + 1);
+}
+
+async function parseConnpassResponse(response) {
     if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(`connpass API request failed: ${response.status} ${response.statusText} ${errorText}`.trim());
+        const error = new Error(`connpass API request failed: ${response.status} ${response.statusText} ${errorText}`.trim());
+        error.statusCode = response.status;
+        throw error;
     }
 
     return response.json();
