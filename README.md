@@ -85,6 +85,11 @@
 - [【M365 Copilot】GitHub Copilotで気づいた「AIとの付き合い方」は、M365でも同じだった](https://qiita.com/yuyanz/items/fd44da66ebb8860d0750)
 <!-- BLOG-POST-LIST:END -->
 
+### 🔥 Popular Posts
+
+<!-- POPULAR-POST-LIST:START -->
+<!-- POPULAR-POST-LIST:END -->
+
 <details>
 <summary>📊 技術記事の反響・引用（詳細）</summary>
 

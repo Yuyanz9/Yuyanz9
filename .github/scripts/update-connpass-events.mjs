@@ -14,6 +14,8 @@ const CONNPASS_NICKNAME = process.env.CONNPASS_NICKNAME?.trim();
 const CONNPASS_USER_ID = process.env.CONNPASS_USER_ID?.trim();
 const CONNPASS_MANAGED_SUBDOMAIN = process.env.CONNPASS_MANAGED_SUBDOMAIN?.trim();
 const MAX_QIITA_POSTS = Number.parseInt(process.env.MAX_QIITA_POSTS ?? "5", 10);
+const MAX_POPULAR_QIITA_POSTS = Number.parseInt(process.env.MAX_POPULAR_QIITA_POSTS ?? "10", 10);
+const QIITA_ITEMS_PAGE_SIZE = 100;
 const API_BASE_URL = "https://connpass.com/api/v2";
 const API_PAGE_SIZE = 100;
 const JST_TIME_ZONE = "Asia/Tokyo";
@@ -67,6 +69,7 @@ async function main() {
     }
 
     let updatedReadme = replaceSection(readme, "BLOG-POST-LIST", renderBlogPostList(qiitaCatalog.recentPosts));
+    updatedReadme = replaceSection(updatedReadme, "POPULAR-POST-LIST", renderPopularPostList(qiitaCatalog.popularPosts));
 
     if (connpassAvailable) {
         const syncedEvents = mergeEvents(presenterEvents, managedEvents, manualEvents);
@@ -295,12 +298,13 @@ async function loadQiitaCatalog() {
         return createEmptyQiitaCatalog();
     }
 
-    const [recentPosts, totalPosts] = await Promise.all([
+    const [recentPosts, totalPosts, popularPosts] = await Promise.all([
         fetchQiitaRecentPosts(),
         fetchQiitaPostCount(),
+        fetchQiitaPopularPosts(),
     ]);
 
-    return buildQiitaCatalog(recentPosts, totalPosts);
+    return buildQiitaCatalog(recentPosts, totalPosts, popularPosts);
 }
 
 async function fetchPaginatedEvents(buildUrl) {
@@ -714,6 +718,17 @@ function renderBlogPostList(posts) {
     return posts.map((post) => `- [${escapeLinkText(post.title)}](${post.url})`).join("\n");
 }
 
+// /work サイトがビルド時にこの書式をパースするため、変更時は work 側も合わせる
+function renderPopularPostList(posts) {
+    if (!posts.length) {
+        return "No popular Qiita posts found.";
+    }
+
+    return posts
+        .map((post) => `- [${escapeLinkText(post.title)}](${post.url}) — 👍 ${post.likesCount} (${formatDateInJst(post.createdAt)})`)
+        .join("\n");
+}
+
 function parseDocswellFeed(feedXml) {
     const eventMaterials = new Map();
     const fallbackSlides = [];
@@ -804,6 +819,39 @@ async function fetchQiitaRecentPosts() {
         .filter((post) => post.title && post.url);
 }
 
+async function fetchQiitaPopularPosts() {
+    const posts = [];
+
+    for (let page = 1; ; page += 1) {
+        const items = await fetchQiitaJson(buildQiitaItemsPageUrl(page), "Qiita items");
+
+        if (!Array.isArray(items)) {
+            throw new Error("Qiita items response was not an array.");
+        }
+
+        posts.push(
+            ...items
+                .map((item) => ({
+                    title: typeof item?.title === "string" ? item.title : "",
+                    url: typeof item?.url === "string" ? item.url : "",
+                    likesCount: Number.isFinite(Number(item?.likes_count)) ? Number(item.likes_count) : 0,
+                    createdAt: typeof item?.created_at === "string" ? item.created_at : "",
+                }))
+                .filter((post) => post.title && post.url && post.createdAt),
+        );
+
+        if (items.length < QIITA_ITEMS_PAGE_SIZE) {
+            break;
+        }
+    }
+
+    const maxPosts = Number.isFinite(MAX_POPULAR_QIITA_POSTS) && MAX_POPULAR_QIITA_POSTS > 0 ? MAX_POPULAR_QIITA_POSTS : 10;
+
+    return posts
+        .sort((left, right) => right.likesCount - left.likesCount || Date.parse(right.createdAt) - Date.parse(left.createdAt))
+        .slice(0, maxPosts);
+}
+
 async function fetchQiitaJson(url, label) {
     if (!url) {
         throw new Error(`Missing ${label} URL.`);
@@ -822,12 +870,13 @@ async function fetchQiitaJson(url, label) {
     return response.json();
 }
 
-function buildQiitaCatalog(posts, totalPosts = posts.length) {
+function buildQiitaCatalog(posts, totalPosts = posts.length, popularPosts = []) {
     const maxPosts = Number.isFinite(MAX_QIITA_POSTS) && MAX_QIITA_POSTS > 0 ? MAX_QIITA_POSTS : 5;
 
     return {
         recentPosts: posts.slice(0, maxPosts),
         totalPosts,
+        popularPosts,
     };
 }
 
@@ -835,6 +884,7 @@ function createEmptyQiitaCatalog() {
     return {
         recentPosts: [],
         totalPosts: 0,
+        popularPosts: [],
     };
 }
 
@@ -953,6 +1003,11 @@ function buildQiitaItemsApiUrl() {
     return qiitaUsername
         ? `https://qiita.com/api/v2/users/${encodeURIComponent(qiitaUsername)}/items?page=1&per_page=${perPage}`
         : "";
+}
+
+function buildQiitaItemsPageUrl(page) {
+    const qiitaUsername = process.env.QIITA_USERNAME?.trim();
+    return `https://qiita.com/api/v2/users/${encodeURIComponent(qiitaUsername)}/items?page=${page}&per_page=${QIITA_ITEMS_PAGE_SIZE}`;
 }
 
 function buildConnpassManagedProfileUrl(page) {

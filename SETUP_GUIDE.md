@@ -102,7 +102,7 @@ Activity セクションは GitHub Actions から connpass API v2、指定グル
 1. リポジトリの **Actions** タブに移動
 2. 左サイドバーから「**Weekly profile refresh workflow**」を選択
 3. **Run workflow** → **Run workflow** をクリック
-4. 完了後、README.md の `ABOUT-ME-STATS`、`BLOG-POST-LIST`、`CONNPASS-UPCOMING`、`CONNPASS-ARCHIVE` セクションが更新されていることを確認
+4. 完了後、README.md の `ABOUT-ME-STATS`、`BLOG-POST-LIST`、`POPULAR-POST-LIST`、`CONNPASS-UPCOMING`、`CONNPASS-ARCHIVE` セクションが更新されていることを確認
 
 > 以降は毎週月曜 0:00 UTC（日本時間 9:00）に自動実行されます。
 
