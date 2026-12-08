@@ -9,7 +9,9 @@
 - ☁️ **Azure Virtual Desktop** specialist
 - 🎖️ **Qiita Advent Calendar 完走賞** — 2回受賞
 - 📝 [Qiita](https://qiita.com/yuyanz) で技術記事を執筆中
+<!-- QIITA-VIEW-COUNT:START -->
 - 📈 **総ビュー数: 500,000突破！**
+<!-- QIITA-VIEW-COUNT:END -->
 - 👍 いいね: **600以上**
 <!-- ABOUT-ME-STATS:START -->
 - ✍️ 記事数: **80**

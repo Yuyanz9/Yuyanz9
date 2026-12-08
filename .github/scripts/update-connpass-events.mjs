@@ -9,13 +9,16 @@ const FIXTURE_FILE = process.env.CONNPASS_FIXTURE_FILE?.trim();
 const DOCSWELL_FEED_FILE = process.env.DOCSWELL_FEED_FILE?.trim();
 const MANUAL_EVENTS_FILE = process.env.MANUAL_EVENTS_FILE?.trim() || DEFAULT_MANUAL_EVENTS_FILE;
 const QIITA_FEED_FILE = process.env.QIITA_FEED_FILE?.trim();
+const QIITA_TOKEN = process.env.QIITA_TOKEN?.trim();
 const CONNPASS_API_KEY = process.env.CONNPASS_API_KEY?.trim();
 const CONNPASS_NICKNAME = process.env.CONNPASS_NICKNAME?.trim();
 const CONNPASS_USER_ID = process.env.CONNPASS_USER_ID?.trim();
 const CONNPASS_MANAGED_SUBDOMAIN = process.env.CONNPASS_MANAGED_SUBDOMAIN?.trim();
-const MAX_QIITA_POSTS = Number.parseInt(process.env.MAX_QIITA_POSTS ?? "5", 10);
+const MAX_QIITA_POSTS = Number.parseInt(process.env.MAX_QIITA_POSTS ?? "10", 10);
 const API_BASE_URL = "https://connpass.com/api/v2";
 const API_PAGE_SIZE = 100;
+const QIITA_ITEMS_PAGE_SIZE = 100;
+const QIITA_MAX_PAGES = 100;
 const JST_TIME_ZONE = "Asia/Tokyo";
 const API_REQUEST_INTERVAL_MS = 12_000;
 const DOCSWELL_MATCH_WINDOW_DAYS = 7;
@@ -66,7 +69,19 @@ async function main() {
         );
     }
 
-    let updatedReadme = replaceSection(readme, "BLOG-POST-LIST", renderBlogPostList(qiitaCatalog.recentPosts));
+    let updatedReadme = replaceSection(
+        readme,
+        "BLOG-POST-LIST",
+        renderBlogPostList(qiitaCatalog.recentPosts, qiitaCatalog.olderPosts),
+    );
+
+    if (qiitaCatalog.totalViews !== null) {
+        updatedReadme = replaceSection(
+            updatedReadme,
+            "QIITA-VIEW-COUNT",
+            `- 📈 総ビュー数: **${qiitaCatalog.totalViews.toLocaleString("ja-JP")}**`,
+        );
+    }
 
     if (connpassAvailable) {
         const syncedEvents = mergeEvents(presenterEvents, managedEvents, manualEvents);
@@ -295,12 +310,20 @@ async function loadQiitaCatalog() {
         return createEmptyQiitaCatalog();
     }
 
-    const [recentPosts, totalPosts] = await Promise.all([
-        fetchQiitaRecentPosts(),
+    if (!QIITA_TOKEN) {
+        console.warn("Skipping Qiita view count sync: QIITA_TOKEN is not configured.");
+    }
+
+    const [posts, totalPosts] = await Promise.all([
+        QIITA_TOKEN ? fetchQiitaAllPosts() : fetchQiitaRecentPosts(),
         fetchQiitaPostCount(),
     ]);
 
-    return buildQiitaCatalog(recentPosts, totalPosts);
+    const totalViews = QIITA_TOKEN
+        ? posts.reduce((total, post) => total + post.pageViews, 0)
+        : null;
+
+    return buildQiitaCatalog(posts, totalPosts, totalViews);
 }
 
 async function fetchPaginatedEvents(buildUrl) {
@@ -706,12 +729,33 @@ function renderAboutMeStats(stats) {
     return `- ✍️ 記事数: **${stats.articleCount}**\n- 🎤 登壇数（登壇資料数）: **${stats.materialCount}**\n- 🤝 イベント運営数: **${stats.managedEventCount}**`;
 }
 
-function renderBlogPostList(posts) {
+function renderBlogPostList(posts, olderPosts = []) {
     if (!posts.length) {
         return "No recent Qiita posts found.";
     }
 
-    return posts.map((post) => `- [${escapeLinkText(post.title)}](${post.url})`).join("\n");
+    const renderPost = (post) => {
+        const views = Number.isSafeInteger(post.pageViews)
+            ? ` — ${post.pageViews.toLocaleString("ja-JP")} views`
+            : "";
+        return `- [${escapeLinkText(post.title)}](${post.url})${views}`;
+    };
+    const recentPosts = posts.map(renderPost);
+
+    if (!olderPosts.length) {
+        return recentPosts.join("\n");
+    }
+
+    return [
+        ...recentPosts,
+        "",
+        "<details>",
+        `<summary>過去の記事（${olderPosts.length}件）</summary>`,
+        "",
+        ...olderPosts.map(renderPost),
+        "",
+        "</details>",
+    ].join("\n");
 }
 
 function parseDocswellFeed(feedXml) {
@@ -804,7 +848,49 @@ async function fetchQiitaRecentPosts() {
         .filter((post) => post.title && post.url);
 }
 
-async function fetchQiitaJson(url, label) {
+async function fetchQiitaAllPosts() {
+    const posts = [];
+    for (let page = 1; page <= QIITA_MAX_PAGES; page += 1) {
+        const url = new URL(QIITA_ITEMS_API_URL);
+        url.searchParams.set("page", String(page));
+        url.searchParams.set("per_page", String(QIITA_ITEMS_PAGE_SIZE));
+
+        const items = await fetchQiitaJson(url.toString(), `Qiita items page ${page}`, {
+            Authorization: `Bearer ${QIITA_TOKEN}`,
+        });
+
+        if (!Array.isArray(items)) {
+            throw new Error(`Qiita items page ${page} response was not an array.`);
+        }
+
+        for (const item of items) {
+            const pageViews = item?.page_views_count;
+            if (!Number.isSafeInteger(pageViews) || pageViews < 0) {
+                throw new Error(`Qiita item ${item?.id ?? "(unknown)"} has an invalid page_views_count.`);
+            }
+
+            const post = {
+                title: typeof item?.title === "string" ? item.title : "",
+                url: typeof item?.url === "string" ? item.url : "",
+                pageViews,
+            };
+
+            if (!post.title || !post.url) {
+                throw new Error(`Qiita item ${item?.id ?? "(unknown)"} is missing its title or URL.`);
+            }
+
+            posts.push(post);
+        }
+
+        if (items.length < QIITA_ITEMS_PAGE_SIZE) {
+            return posts;
+        }
+    }
+
+    throw new Error(`Qiita article pagination exceeded the ${QIITA_MAX_PAGES}-page API limit.`);
+}
+
+async function fetchQiitaJson(url, label, headers = {}) {
     if (!url) {
         throw new Error(`Missing ${label} URL.`);
     }
@@ -812,6 +898,7 @@ async function fetchQiitaJson(url, label) {
     const response = await fetch(url, {
         headers: {
             "User-Agent": "Yuyanz9-README-Blog-Sync",
+            ...headers,
         },
     });
 
@@ -822,19 +909,23 @@ async function fetchQiitaJson(url, label) {
     return response.json();
 }
 
-function buildQiitaCatalog(posts, totalPosts = posts.length) {
-    const maxPosts = Number.isFinite(MAX_QIITA_POSTS) && MAX_QIITA_POSTS > 0 ? MAX_QIITA_POSTS : 5;
+function buildQiitaCatalog(posts, totalPosts = posts.length, totalViews = null) {
+    const maxPosts = Number.isFinite(MAX_QIITA_POSTS) && MAX_QIITA_POSTS > 0 ? MAX_QIITA_POSTS : 10;
 
     return {
         recentPosts: posts.slice(0, maxPosts),
+        olderPosts: posts.slice(maxPosts),
         totalPosts,
+        totalViews,
     };
 }
 
 function createEmptyQiitaCatalog() {
     return {
         recentPosts: [],
+        olderPosts: [],
         totalPosts: 0,
+        totalViews: null,
     };
 }
 
@@ -949,7 +1040,7 @@ function buildQiitaProfileApiUrl() {
 
 function buildQiitaItemsApiUrl() {
     const qiitaUsername = process.env.QIITA_USERNAME?.trim();
-    const perPage = Number.isFinite(MAX_QIITA_POSTS) && MAX_QIITA_POSTS > 0 ? MAX_QIITA_POSTS : 5;
+    const perPage = Number.isFinite(MAX_QIITA_POSTS) && MAX_QIITA_POSTS > 0 ? MAX_QIITA_POSTS : 10;
     return qiitaUsername
         ? `https://qiita.com/api/v2/users/${encodeURIComponent(qiitaUsername)}/items?page=1&per_page=${perPage}`
         : "";
