@@ -10,7 +10,7 @@
 - 🎖️ **Qiita Advent Calendar 完走賞** — 2回受賞
 - 📝 [Qiita](https://qiita.com/yuyanz) で技術記事を執筆中
 - 📈 **総ビュー数: 500,000突破！**
-- 👍 いいね: **600以上**
+- 👍 Qiitaいいね: **838**（2026年12月8日時点）
 <!-- ABOUT-ME-STATS:START -->
 - ✍️ 記事数: **80**
 - 🎤 登壇数（登壇資料数）: **20**
@@ -88,17 +88,17 @@
 <details>
 <summary>📊 技術記事の反響・引用（詳細）</summary>
 
-以下の10記事では、Qiitaいいね **499**・はてなブックマーク **585**。外部メディアからの引用・紹介は **34件**（GIGAZINE掲載、YouTube／YouTube Shortsでの紹介、台湾メディアへの全文翻訳など）。
+以下の10記事では、Qiitaいいね **508**・はてなブックマーク **585**。外部メディアからの引用・紹介は **34件**（GIGAZINE掲載、YouTube／YouTube Shortsでの紹介、台湾メディアへの全文翻訳など）。
 
-*数値は調査時点の記録です（2026年12月6日記載）。*
+*Qiitaいいねは2026年12月8日、はてなブックマークと引用・紹介は2026年12月6日時点の記録です。*
 
 | 記事 | いいね | はてブ | 主な反響 |
 | --- | --- | --- | --- |
-| [Microsoft Copilotへのダメ出しを、次の仕事に活かす仕組みがとてもよかった](https://qiita.com/yuyanz/items/157311f02ee40910fc22) | 40 | **363** | [GIGAZINE ヘッドラインニュース掲載](https://gigazine.net/news/20261204-headline/)、[YouTubeで紹介](https://www.youtube.com/watch?v=tOnEULXzr24)、[YouTube Shortsで紹介](https://www.youtube.com/shorts/6QR5iLC9j7k)、[noteで紹介](https://note.com/major_echium2954/n/n8c120cda7a72)、[Threadsで紹介](https://www.threads.com/@maki_ai_project/post/DgjsxWUDzRF) |
+| [Microsoft Copilotへのダメ出しを、次の仕事に活かす仕組みがとてもよかった](https://qiita.com/yuyanz/items/157311f02ee40910fc22) | 46 | **363** | [GIGAZINE ヘッドラインニュース掲載](https://gigazine.net/news/20261204-headline/)、[YouTubeで紹介](https://www.youtube.com/watch?v=tOnEULXzr24)、[YouTube Shortsで紹介](https://www.youtube.com/shorts/6QR5iLC9j7k)、[noteで紹介](https://note.com/major_echium2954/n/n8c120cda7a72)、[Threadsで紹介](https://www.threads.com/@maki_ai_project/post/DgjsxWUDzRF) |
 | [Teamsでチャットするだけで進捗管理ができた話](https://qiita.com/yuyanz/items/5d2087dd5500d0689d7e) | **182** | 42 | はてなブックマーク人気エントリー掲載、[Qiitaトレンド紹介](https://qiita.com/ennagara128/items/5e2582b57d80b5e69567) |
 | [自由にツールを使えない現場で始めるちょいRPA](https://qiita.com/yuyanz/items/5c96232d188ecfb2544b) | 73 | 162 | [Qiitaトレンド紹介](https://qiita.com/ennagara128/items/fed04b98d1ecdb95186c) |
 | [Microsoft 365 CopilotがOneDriveのファイルを直接編集できるようになってた！](https://qiita.com/yuyanz/items/c3bb4801c105d96fa79d) | 70 | 9 | [Qiita公式ニュース「先週いいねが多かった投稿ベスト20」19位](https://qiita.com/official-columns/news/2026-12-02/)、[台湾CodeLoveへ全文翻訳](https://codelove.tw/@tony/post/ayoNdx)、[派生記事（note）](https://note.com/wise_owl1276/n/ne15c901271d5)、読者が実際に試した報告3件 |
-| [Microsoft 365 Copilotで Skill が使えない環境でも無理くり Skill を使ったろうやないか！](https://qiita.com/yuyanz/items/293c2da6563e53cce85d) | 71 | 4 | [YouTubeで紹介](https://www.youtube.com/watch?v=ZhCe4iZRmDc)、[台湾CodeLoveへ全文翻訳](https://codelove.tw/@tony/post/apomL3)、[noteで紹介](https://note.com/major_echium2954/n/nd483154f613f) |
+| [Microsoft 365 Copilotで Skill が使えない環境でも無理くり Skill を使ったろうやないか！](https://qiita.com/yuyanz/items/293c2da6563e53cce85d) | 74 | 4 | [YouTubeで紹介](https://www.youtube.com/watch?v=ZhCe4iZRmDc)、[台湾CodeLoveへ全文翻訳](https://codelove.tw/@tony/post/apomL3)、[noteで紹介](https://note.com/major_echium2954/n/nd483154f613f) |
 | [GitHub Copilotで気づいた「AIとの付き合い方」は、M365でも同じだった](https://qiita.com/yuyanz/items/fd44da66ebb8860d0750) | 29 | 4 | [noteで紹介](https://note.com/magic_seal6661/n/n3d76c4e718b9) |
 | [AVDは何故閉域にできないのか？](https://qiita.com/yuyanz/items/e1a986688ef56d92d959) | 14 | 0 | [派生記事で引用](https://qiita.com/carol0226/items/00f3ad1c96960dd38b0c) |
 | [Azure Virtual Desktop（AVD）のコストを抑える7つの方法](https://qiita.com/yuyanz/items/236df61c2b9a890c481c) | 10 | 1 | [Qiitaトレンド紹介](https://qiita.com/ennagara128/items/bd2d4fe632a4d91e87dd) |
