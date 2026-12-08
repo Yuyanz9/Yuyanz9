@@ -85,6 +85,11 @@
 - [【M365 Copilot】自由にツールを使えない現場で始めるちょいRPA](https://qiita.com/yuyanz/items/5c96232d188ecfb2544b)
 <!-- BLOG-POST-LIST:END -->
 
+### 🔥 Popular Posts
+
+<!-- POPULAR-POST-LIST:START -->
+<!-- POPULAR-POST-LIST:END -->
+
 <details>
 <summary>📊 技術記事の反響・引用（詳細）</summary>
 
