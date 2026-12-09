@@ -33,7 +33,13 @@ jobs:
       - name: Update README content
         env:
           CONNPASS_API_KEY: ${{ secrets.CONNPASS_API_KEY }}
-        run: node .github/scripts/update-connpass-events.mjs
+          QIITA_TOKEN: ${{ secrets.QIITA }}
+        run: |
+          if [ -z "$QIITA_TOKEN" ]; then
+            echo "Missing QIITA Actions secret." >&2
+            exit 1
+          fi
+          node .github/scripts/update-connpass-events.mjs
 
       - name: Commit and push changes
         run: |

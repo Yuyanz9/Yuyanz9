@@ -44,10 +44,11 @@ git push -u origin main
 
 ### 3. Qiita RSS フィードを確認する
 
-GitHub Actions の週次ワークフローで Qiita の記事一覧と総投稿数を Qiita API から自動取得しています。
+GitHub Actions のワークフローで Qiita の記事一覧と総投稿数を自動取得し、`QIITA` が設定されている場合は記事ごとのビュー数と総ビュー数も更新します。最近の記事10件を表示し、それ以前の記事は折りたたみます。
 
 1. ブラウザで `https://qiita.com/あなたのQiitaユーザー名/feed` にアクセスし、XML が返ってくることを確認
 2. `.github/workflows/connpass-events.yml` 内の `QIITA_USERNAME` を実際の Qiita ユーザー名に変更
+3. Qiita の個人用アクセストークンを `read_qiita` スコープで発行し、GitHub Actions の repository secret `QIITA` に登録する（記事ごとのビュー数と総ビュー数の更新に使用）
 
 ```yaml
 QIITA_USERNAME: yuyanz
