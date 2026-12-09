@@ -12,7 +12,7 @@
 - 📈 **総ビュー数: 500,000突破！**
 - 👍 いいね: **600以上**
 <!-- ABOUT-ME-STATS:START -->
-- ✍️ 記事数: **80**
+- ✍️ 記事数: **81**
 - 🎤 登壇数（登壇資料数）: **20**
 - 🤝 イベント運営数: **57**
 <!-- ABOUT-ME-STATS:END -->
@@ -78,11 +78,11 @@
 ### 📝 Recent Blog Posts
 
 <!-- BLOG-POST-LIST:START -->
+- [最近私が知ったMicrosoft Copilotで認知負荷を減らす方法を君たちはまだ知らない](https://qiita.com/yuyanz/items/c6b957ed738457b2057e)
 - [Microsoft Copilot が作るHTMLに、ちょっとした工夫を加えてみることにハマっている件](https://qiita.com/yuyanz/items/8072ab2500b0eef8d3d9)
 - [Microsoft Copilotへのダメ出しを、次の仕事に活かす仕組みがとてもよかった](https://qiita.com/yuyanz/items/157311f02ee40910fc22)
 - [Microsoft 365 Copilotで Skill が使えない環境でも無理くり Skill を使ったろうやないか！](https://qiita.com/yuyanz/items/293c2da6563e53cce85d)
 - [【朗報】Microsoft 365 CopilotがOneDriveのファイルを直接編集できるようになってた！CoworkなしでGitHub Copilotみたいに使える件](https://qiita.com/yuyanz/items/c3bb4801c105d96fa79d)
-- [【M365 Copilot】自由にツールを使えない現場で始めるちょいRPA](https://qiita.com/yuyanz/items/5c96232d188ecfb2544b)
 <!-- BLOG-POST-LIST:END -->
 
 <details>
