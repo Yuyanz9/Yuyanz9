@@ -10,11 +10,11 @@
 - 🎖️ **Qiita Advent Calendar 完走賞** — 2回受賞
 - 📝 [Qiita](https://qiita.com/yuyanz) で技術記事を執筆中
 <!-- QIITA-VIEW-COUNT:START -->
-- 📈 総ビュー数: **888,806**
+- 📈 総ビュー数: **893,600**
 <!-- QIITA-VIEW-COUNT:END -->
 - 👍 いいね: **600以上**
 <!-- ABOUT-ME-STATS:START -->
-- ✍️ 記事数: **82**
+- ✍️ 記事数: **83**
 - 🎤 登壇数（登壇資料数）: **20**
 - 🤝 イベント運営数: **58**
 <!-- ABOUT-ME-STATS:END -->
@@ -78,92 +78,93 @@
 ### 📝 Recent Blog Posts
 
 <!-- BLOG-POST-LIST:START -->
-- [長文のレビュー負荷をWordの機能で解決してみよう！](https://qiita.com/yuyanz/items/3b7bafa46c7497d0a3d9) — 1,385 views
-- [最近私が知ったMicrosoft Copilotで認知負荷を減らす方法を君たちはまだ知らない](https://qiita.com/yuyanz/items/c6b957ed738457b2057e) — 79,674 views
-- [Microsoft Copilot が作るHTMLに、ちょっとした工夫を加えてみることにハマっている件](https://qiita.com/yuyanz/items/8072ab2500b0eef8d3d9) — 105,895 views
-- [Microsoft Copilotへのダメ出しを、次の仕事に活かす仕組みがとてもよかった](https://qiita.com/yuyanz/items/157311f02ee40910fc22) — 30,307 views
-- [Microsoft 365 Copilotで Skill が使えない環境でも無理くり Skill を使ったろうやないか！](https://qiita.com/yuyanz/items/293c2da6563e53cce85d) — 110,682 views
-- [【朗報】Microsoft 365 CopilotがOneDriveのファイルを直接編集できるようになってた！CoworkなしでGitHub Copilotみたいに使える件](https://qiita.com/yuyanz/items/c3bb4801c105d96fa79d) — 65,504 views
-- [【M365 Copilot】自由にツールを使えない現場で始めるちょいRPA](https://qiita.com/yuyanz/items/5c96232d188ecfb2544b) — 41,791 views
-- [【M365 Copilot】GitHub Copilotで気づいた「AIとの付き合い方」は、M365でも同じだった](https://qiita.com/yuyanz/items/fd44da66ebb8860d0750) — 17,024 views
-- [【M365 Copilot】Teamsでチャットするだけで進捗管理ができた話](https://qiita.com/yuyanz/items/5d2087dd5500d0689d7e) — 123,909 views
-- [Azure Virtual Desktop（AVD）のコストを抑える7つの方法](https://qiita.com/yuyanz/items/236df61c2b9a890c481c) — 8,456 views
+- [Copilotで誰でも快適レビュー生活！「ここ」をクリックして指摘できる専用HTMLのススメ](https://qiita.com/yuyanz/items/cdcf7fa8460769b77e4c) — 1,871 views
+- [長文のレビュー負荷をWordの機能で解決してみよう！](https://qiita.com/yuyanz/items/3b7bafa46c7497d0a3d9) — 1,505 views
+- [最近私が知ったMicrosoft Copilotで認知負荷を減らす方法を君たちはまだ知らない](https://qiita.com/yuyanz/items/c6b957ed738457b2057e) — 80,136 views
+- [Microsoft Copilot が作るHTMLに、ちょっとした工夫を加えてみることにハマっている件](https://qiita.com/yuyanz/items/8072ab2500b0eef8d3d9) — 106,402 views
+- [Microsoft Copilotへのダメ出しを、次の仕事に活かす仕組みがとてもよかった](https://qiita.com/yuyanz/items/157311f02ee40910fc22) — 30,691 views
+- [Microsoft 365 Copilotで Skill が使えない環境でも無理くり Skill を使ったろうやないか！](https://qiita.com/yuyanz/items/293c2da6563e53cce85d) — 110,960 views
+- [【朗報】Microsoft 365 CopilotがOneDriveのファイルを直接編集できるようになってた！CoworkなしでGitHub Copilotみたいに使える件](https://qiita.com/yuyanz/items/c3bb4801c105d96fa79d) — 65,781 views
+- [【M365 Copilot】自由にツールを使えない現場で始めるちょいRPA](https://qiita.com/yuyanz/items/5c96232d188ecfb2544b) — 41,930 views
+- [【M365 Copilot】GitHub Copilotで気づいた「AIとの付き合い方」は、M365でも同じだった](https://qiita.com/yuyanz/items/fd44da66ebb8860d0750) — 17,052 views
+- [【M365 Copilot】Teamsでチャットするだけで進捗管理ができた話](https://qiita.com/yuyanz/items/5d2087dd5500d0689d7e) — 123,986 views
 
 <details>
-<summary>過去の記事（72件）</summary>
+<summary>過去の記事（73件）</summary>
 
-- [【Microsoft Entra Connect】テナント名・UPN・通信要件の整理](https://qiita.com/yuyanz/items/ecb102630e0e54daaba2) — 2,853 views
-- [【AVD】FSLogix／Sysprepのエラー対応から得た知見まとめ](https://qiita.com/yuyanz/items/6c93db42ff5455fae522) — 3,015 views
+- [Azure Virtual Desktop（AVD）のコストを抑える7つの方法](https://qiita.com/yuyanz/items/236df61c2b9a890c481c) — 8,473 views
+- [【Microsoft Entra Connect】テナント名・UPN・通信要件の整理](https://qiita.com/yuyanz/items/ecb102630e0e54daaba2) — 2,862 views
+- [【AVD】FSLogix／Sysprepのエラー対応から得た知見まとめ](https://qiita.com/yuyanz/items/6c93db42ff5455fae522) — 3,036 views
 - [2019年に作った屋内測位 ✖ ARアプリケーションを見返す](https://qiita.com/yuyanz/items/e0fa6082d356bfa4477b) — 742 views
-- [AVD使用中ユーザーの画面を閲覧・操作する](https://qiita.com/yuyanz/items/6077bbcfdfeb9bb47d37) — 955 views
-- [Copilotを禁止する方法を整理してみた](https://qiita.com/yuyanz/items/c1e5d42cac40306387d1) — 7,786 views
-- [【Azure Firewall記事まとめ】2025年の人気ベスト3を振り返る！](https://qiita.com/yuyanz/items/7dd9d1dcf26c01d99757) — 701 views
-- [【なんであの人はいつもそうなの？】行動の裏にある“性格のクセ”をFFS診断で読み解く](https://qiita.com/yuyanz/items/770a4385ee8a3e1725fc) — 3,030 views
-- [2週間前に突然OJTトレーナーを任された僕が実践したこと](https://qiita.com/yuyanz/items/949e2661267236cff14f) — 1,225 views
-- [【AVD記事まとめ】2025年の人気ベスト5を振り返る！](https://qiita.com/yuyanz/items/6e7a84092b93c2880e87) — 681 views
-- [YonaYona Azure Clubの裏側](https://qiita.com/yuyanz/items/124b931ea1520b24eb15) — 1,178 views
-- [AIは敵か味方か？](https://qiita.com/yuyanz/items/d8b851e5903606fd5aa1) — 1,251 views
-- [【ゆるふわ解説】Azureとネットワーク_part8](https://qiita.com/yuyanz/items/b24dbf7f52281f2d4f26) — 1,173 views
+- [AVD使用中ユーザーの画面を閲覧・操作する](https://qiita.com/yuyanz/items/6077bbcfdfeb9bb47d37) — 966 views
+- [Copilotを禁止する方法を整理してみた](https://qiita.com/yuyanz/items/c1e5d42cac40306387d1) — 7,808 views
+- [【Azure Firewall記事まとめ】2025年の人気ベスト3を振り返る！](https://qiita.com/yuyanz/items/7dd9d1dcf26c01d99757) — 703 views
+- [【なんであの人はいつもそうなの？】行動の裏にある“性格のクセ”をFFS診断で読み解く](https://qiita.com/yuyanz/items/770a4385ee8a3e1725fc) — 3,034 views
+- [2週間前に突然OJTトレーナーを任された僕が実践したこと](https://qiita.com/yuyanz/items/949e2661267236cff14f) — 1,227 views
+- [【AVD記事まとめ】2025年の人気ベスト5を振り返る！](https://qiita.com/yuyanz/items/6e7a84092b93c2880e87) — 682 views
+- [YonaYona Azure Clubの裏側](https://qiita.com/yuyanz/items/124b931ea1520b24eb15) — 1,180 views
+- [AIは敵か味方か？](https://qiita.com/yuyanz/items/d8b851e5903606fd5aa1) — 1,254 views
+- [【ゆるふわ解説】Azureとネットワーク_part8](https://qiita.com/yuyanz/items/b24dbf7f52281f2d4f26) — 1,176 views
 - [ゼロトラストとMicrosoftサービス](https://qiita.com/yuyanz/items/d8656d07c160c2b18d2e) — 1,567 views
-- [条件付きアクセスはベン図で理解しよう！](https://qiita.com/yuyanz/items/683f7b616cea3d5dafa5) — 1,539 views
-- [【アウトプット駆動学習】プロキシサーバとAzure](https://qiita.com/yuyanz/items/5f3a35a49de3f5636e72) — 1,197 views
-- [【Word】Office Agent（Frontier）を試す](https://qiita.com/yuyanz/items/370fede534e4155b1b93) — 1,061 views
-- [【PowerPoint】Office Agent(Frontier)を試す](https://qiita.com/yuyanz/items/05f5d6a41eef28ad4722) — 3,552 views
-- [Azure資格(AZ-900,AZ-104,AZ-305）の勉強方法](https://qiita.com/yuyanz/items/bec78eedd18f7f332ab2) — 4,160 views
-- [【AVDユーザ必見】Windows Cloud IO Protectionでキーロガー対策！](https://qiita.com/yuyanz/items/08da2d0fdb91c1f7336a) — 1,055 views
-- [【ゆるふわ解説】Azureとネットワーク_part7](https://qiita.com/yuyanz/items/43aee595bd75966acca0) — 1,254 views
-- [【DNS】フォワーダまわりを整理する](https://qiita.com/yuyanz/items/ee474ef4b68391b8d3e0) — 3,856 views
-- [Microsoft Ignite 2025 : Azure Virtual Desktop まとめ](https://qiita.com/yuyanz/items/62a33ce8bd63600d3a5d) — 1,342 views
-- [Azure Firewall 11月アップデートまとめ](https://qiita.com/yuyanz/items/b391e898d29bc6a472a6) — 997 views
-- [🔥Azure Firewall基礎を学んでクラウド環境のセキュリティ対策をしよう！](https://qiita.com/yuyanz/items/7716a187a12172c21aef) — 1,959 views
-- [【ゆるふわ解説】Azureとネットワーク_part6](https://qiita.com/yuyanz/items/7ec1ad844e8e2dacb334) — 5,332 views
-- [【AVD】セッションホスト構成でマネージドIDが必須に!?](https://qiita.com/yuyanz/items/de032f9f778b45357463) — 1,924 views
-- [EntraIDをいまさら整理してみた](https://qiita.com/yuyanz/items/be8ba98f57fb4cea84d6) — 58,955 views
-- [今日から使えるBicep入門](https://qiita.com/yuyanz/items/8519cc7fd1858336fae1) — 4,916 views
-- [【ゆるふわ解説】Azureとネットワーク_part5](https://qiita.com/yuyanz/items/faa601d9989959fb9ecc) — 4,720 views
+- [条件付きアクセスはベン図で理解しよう！](https://qiita.com/yuyanz/items/683f7b616cea3d5dafa5) — 1,540 views
+- [【アウトプット駆動学習】プロキシサーバとAzure](https://qiita.com/yuyanz/items/5f3a35a49de3f5636e72) — 1,199 views
+- [【Word】Office Agent（Frontier）を試す](https://qiita.com/yuyanz/items/370fede534e4155b1b93) — 1,063 views
+- [【PowerPoint】Office Agent(Frontier)を試す](https://qiita.com/yuyanz/items/05f5d6a41eef28ad4722) — 3,555 views
+- [Azure資格(AZ-900,AZ-104,AZ-305）の勉強方法](https://qiita.com/yuyanz/items/bec78eedd18f7f332ab2) — 4,170 views
+- [【AVDユーザ必見】Windows Cloud IO Protectionでキーロガー対策！](https://qiita.com/yuyanz/items/08da2d0fdb91c1f7336a) — 1,056 views
+- [【ゆるふわ解説】Azureとネットワーク_part7](https://qiita.com/yuyanz/items/43aee595bd75966acca0) — 1,257 views
+- [【DNS】フォワーダまわりを整理する](https://qiita.com/yuyanz/items/ee474ef4b68391b8d3e0) — 3,871 views
+- [Microsoft Ignite 2025 : Azure Virtual Desktop まとめ](https://qiita.com/yuyanz/items/62a33ce8bd63600d3a5d) — 1,343 views
+- [Azure Firewall 11月アップデートまとめ](https://qiita.com/yuyanz/items/b391e898d29bc6a472a6) — 998 views
+- [🔥Azure Firewall基礎を学んでクラウド環境のセキュリティ対策をしよう！](https://qiita.com/yuyanz/items/7716a187a12172c21aef) — 1,972 views
+- [【ゆるふわ解説】Azureとネットワーク_part6](https://qiita.com/yuyanz/items/7ec1ad844e8e2dacb334) — 5,343 views
+- [【AVD】セッションホスト構成でマネージドIDが必須に!?](https://qiita.com/yuyanz/items/de032f9f778b45357463) — 1,935 views
+- [EntraIDをいまさら整理してみた](https://qiita.com/yuyanz/items/be8ba98f57fb4cea84d6) — 59,134 views
+- [今日から使えるBicep入門](https://qiita.com/yuyanz/items/8519cc7fd1858336fae1) — 4,932 views
+- [【ゆるふわ解説】Azureとネットワーク_part5](https://qiita.com/yuyanz/items/faa601d9989959fb9ecc) — 4,721 views
 - [AVDでWebページを配信する](https://qiita.com/yuyanz/items/647e68e6acf29c040e76) — 1,502 views
-- [Azure Route ServerとNVAを作る](https://qiita.com/yuyanz/items/c439244e844cc164ebe4) — 2,403 views
-- [IaC初心者だけどGitHub Copilot Agent mode(無料)使えば簡単説](https://qiita.com/yuyanz/items/55696ae0284811b8966b) — 1,711 views
-- [【AVD】IDシナリオの基本](https://qiita.com/yuyanz/items/c50140707b8d0dc869dd) — 3,466 views
-- [【ゆるふわ解説】Azureとネットワーク_part4](https://qiita.com/yuyanz/items/a40c5626ff25393aa6f4) — 2,262 views
-- [AVDが朝起動しない？！エラー内容と設定の関係](https://qiita.com/yuyanz/items/d4105c24319c92ad2cc7) — 6,924 views
-- [【ゆるふわ解説】Azureとネットワーク_part3](https://qiita.com/yuyanz/items/70a4a6ab32a71ec54171) — 3,096 views
-- [Microsoft Copilot in Azure を試す](https://qiita.com/yuyanz/items/d73542cd3275a1f6093a) — 7,026 views
-- [【ゆるふわ解説】Azureとネットワーク総集編](https://qiita.com/yuyanz/items/56c7a6a0202b9c7b1609) — 3,080 views
-- [AVDは何故閉域にできないのか？](https://qiita.com/yuyanz/items/e1a986688ef56d92d959) — 9,282 views
-- [Azure DDoS Protectionの基本](https://qiita.com/yuyanz/items/2c6fdaf570c477402891) — 9,752 views
+- [Azure Route ServerとNVAを作る](https://qiita.com/yuyanz/items/c439244e844cc164ebe4) — 2,408 views
+- [IaC初心者だけどGitHub Copilot Agent mode(無料)使えば簡単説](https://qiita.com/yuyanz/items/55696ae0284811b8966b) — 1,712 views
+- [【AVD】IDシナリオの基本](https://qiita.com/yuyanz/items/c50140707b8d0dc869dd) — 3,479 views
+- [【ゆるふわ解説】Azureとネットワーク_part4](https://qiita.com/yuyanz/items/a40c5626ff25393aa6f4) — 2,263 views
+- [AVDが朝起動しない？！エラー内容と設定の関係](https://qiita.com/yuyanz/items/d4105c24319c92ad2cc7) — 6,941 views
+- [【ゆるふわ解説】Azureとネットワーク_part3](https://qiita.com/yuyanz/items/70a4a6ab32a71ec54171) — 3,098 views
+- [Microsoft Copilot in Azure を試す](https://qiita.com/yuyanz/items/d73542cd3275a1f6093a) — 7,028 views
+- [【ゆるふわ解説】Azureとネットワーク総集編](https://qiita.com/yuyanz/items/56c7a6a0202b9c7b1609) — 3,081 views
+- [AVDは何故閉域にできないのか？](https://qiita.com/yuyanz/items/e1a986688ef56d92d959) — 9,284 views
+- [Azure DDoS Protectionの基本](https://qiita.com/yuyanz/items/2c6fdaf570c477402891) — 9,756 views
 - [【ゆるふわ解説】Azureとネットワーク_part2](https://qiita.com/yuyanz/items/f9319cde3796888a7d65) — 3,922 views
-- [Azure Firewall DNSプロキシを試す](https://qiita.com/yuyanz/items/6272c644cbb7c9b18b62) — 3,716 views
-- [はじめてのAzure Firewall](https://qiita.com/yuyanz/items/654cfbaa50fdcf4815b4) — 7,984 views
-- [Azure Marketplace の OpenVPNをハブ＆スポークで試してみた](https://qiita.com/yuyanz/items/6278032836d3fbc4ca41) — 4,150 views
-- [【ゆるふわ解説】Azureとネットワーク_part1](https://qiita.com/yuyanz/items/e6762ac5b7dd42aab48a) — 15,089 views
-- [AVD用のFirewallpolicyをある程度ぱぱっと入れる](https://qiita.com/yuyanz/items/9bef35ae40a5aec1b177) — 1,757 views
-- [【AZ-305_備忘】 SQL Database](https://qiita.com/yuyanz/items/6fc2c76fbb82db7170a9) — 2,881 views
-- [転職活動での気づきを得てチャレンジしたこと](https://qiita.com/yuyanz/items/a67f82da32348bef057e) — 1,611 views
-- [Azure 高速ネットワーク](https://qiita.com/yuyanz/items/510559a23196e6d06154) — 2,699 views
-- [Azure VMでInfiniBandを有効化](https://qiita.com/yuyanz/items/f899414d8188e617c118) — 1,327 views
-- [Azure PsPing使ってみた](https://qiita.com/yuyanz/items/882a98d0a6153ba7449b) — 2,410 views
-- [ExpressRouteの接続確認](https://qiita.com/yuyanz/items/c842f495fc818eea8e68) — 3,619 views
-- [Azure VMにpingできない話](https://qiita.com/yuyanz/items/c87cb403137922d3000c) — 4,865 views
-- [Azure サービスエンドポイント](https://qiita.com/yuyanz/items/bd88b4a133b4e5b44d2c) — 1,852 views
-- [ExpressRouteの概要](https://qiita.com/yuyanz/items/251c08f4daaf057e2577) — 2,953 views
-- [【備忘録】Azure  ハブ&スポーク](https://qiita.com/yuyanz/items/9d433b6c0db00e4e4e6d) — 5,437 views
-- [AVDでhostsファイル試してみた](https://qiita.com/yuyanz/items/c530f0ce25dc036a1c55) — 1,656 views
-- [【備忘録】Azure バックボーンネットワーク](https://qiita.com/yuyanz/items/329527852778b7d15ebc) — 3,054 views
-- [Azure FirewallのSKU差と備忘](https://qiita.com/yuyanz/items/6ba384b780d8994b5462) — 3,758 views
-- [【備忘録】Azure Private Linkの留意点](https://qiita.com/yuyanz/items/efe60c21197711456fb9) — 2,108 views
-- [Private Linkでハマった話](https://qiita.com/yuyanz/items/1812ce1b1d2f735f31b9) — 1,669 views
-- [AVD構築してみた](https://qiita.com/yuyanz/items/ee09866011b75644fadc) — 2,848 views
-- [Azure上のADサーバをEntra Connectさせてみた](https://qiita.com/yuyanz/items/69f38e80c798b1caf16f) — 2,418 views
-- [【備忘録】GPOについて](https://qiita.com/yuyanz/items/c835ba3c38f1edbe1c66) — 7,912 views
-- [【備忘録】ADの信頼関係](https://qiita.com/yuyanz/items/8f8b0c67cc5142dc93d0) — 10,677 views
-- [ADサーバの基礎](https://qiita.com/yuyanz/items/f1e1e80025eaf58cbad2) — 5,656 views
-- [【ユーザ管理】ワークグループって・・・？](https://qiita.com/yuyanz/items/d24540f6714c4cb1e163) — 2,820 views
-- [VPN Gateway でP2S接続してみた](https://qiita.com/yuyanz/items/ac88f795b29faf92753d) — 2,443 views
+- [Azure Firewall DNSプロキシを試す](https://qiita.com/yuyanz/items/6272c644cbb7c9b18b62) — 3,719 views
+- [はじめてのAzure Firewall](https://qiita.com/yuyanz/items/654cfbaa50fdcf4815b4) — 7,986 views
+- [Azure Marketplace の OpenVPNをハブ＆スポークで試してみた](https://qiita.com/yuyanz/items/6278032836d3fbc4ca41) — 4,152 views
+- [【ゆるふわ解説】Azureとネットワーク_part1](https://qiita.com/yuyanz/items/e6762ac5b7dd42aab48a) — 15,097 views
+- [AVD用のFirewallpolicyをある程度ぱぱっと入れる](https://qiita.com/yuyanz/items/9bef35ae40a5aec1b177) — 1,760 views
+- [【AZ-305_備忘】 SQL Database](https://qiita.com/yuyanz/items/6fc2c76fbb82db7170a9) — 2,885 views
+- [転職活動での気づきを得てチャレンジしたこと](https://qiita.com/yuyanz/items/a67f82da32348bef057e) — 1,613 views
+- [Azure 高速ネットワーク](https://qiita.com/yuyanz/items/510559a23196e6d06154) — 2,705 views
+- [Azure VMでInfiniBandを有効化](https://qiita.com/yuyanz/items/f899414d8188e617c118) — 1,328 views
+- [Azure PsPing使ってみた](https://qiita.com/yuyanz/items/882a98d0a6153ba7449b) — 2,421 views
+- [ExpressRouteの接続確認](https://qiita.com/yuyanz/items/c842f495fc818eea8e68) — 3,631 views
+- [Azure VMにpingできない話](https://qiita.com/yuyanz/items/c87cb403137922d3000c) — 4,869 views
+- [Azure サービスエンドポイント](https://qiita.com/yuyanz/items/bd88b4a133b4e5b44d2c) — 1,854 views
+- [ExpressRouteの概要](https://qiita.com/yuyanz/items/251c08f4daaf057e2577) — 2,955 views
+- [【備忘録】Azure  ハブ&スポーク](https://qiita.com/yuyanz/items/9d433b6c0db00e4e4e6d) — 5,456 views
+- [AVDでhostsファイル試してみた](https://qiita.com/yuyanz/items/c530f0ce25dc036a1c55) — 1,657 views
+- [【備忘録】Azure バックボーンネットワーク](https://qiita.com/yuyanz/items/329527852778b7d15ebc) — 3,063 views
+- [Azure FirewallのSKU差と備忘](https://qiita.com/yuyanz/items/6ba384b780d8994b5462) — 3,761 views
+- [【備忘録】Azure Private Linkの留意点](https://qiita.com/yuyanz/items/efe60c21197711456fb9) — 2,122 views
+- [Private Linkでハマった話](https://qiita.com/yuyanz/items/1812ce1b1d2f735f31b9) — 1,671 views
+- [AVD構築してみた](https://qiita.com/yuyanz/items/ee09866011b75644fadc) — 2,858 views
+- [Azure上のADサーバをEntra Connectさせてみた](https://qiita.com/yuyanz/items/69f38e80c798b1caf16f) — 2,422 views
+- [【備忘録】GPOについて](https://qiita.com/yuyanz/items/c835ba3c38f1edbe1c66) — 7,925 views
+- [【備忘録】ADの信頼関係](https://qiita.com/yuyanz/items/8f8b0c67cc5142dc93d0) — 10,699 views
+- [ADサーバの基礎](https://qiita.com/yuyanz/items/f1e1e80025eaf58cbad2) — 5,671 views
+- [【ユーザ管理】ワークグループって・・・？](https://qiita.com/yuyanz/items/d24540f6714c4cb1e163) — 2,828 views
+- [VPN Gateway でP2S接続してみた](https://qiita.com/yuyanz/items/ac88f795b29faf92753d) — 2,456 views
 - [社会人3年目が転職活動で気づいたこと](https://qiita.com/yuyanz/items/51baf6e755198b07f49e) — 1,768 views
-- [Azure Fundamentals(AZ-900)を取得した時の勉強方法](https://qiita.com/yuyanz/items/6cd82fd7e01bed841083) — 1,642 views
-- [Azure Administrator Associate(AZ-104)合格体験記](https://qiita.com/yuyanz/items/d94871722193d2802e29) — 10,296 views
-- [もしも私がAVD監視をすることになったら](https://qiita.com/yuyanz/items/84e07aebb56728396e44) — 2,702 views
+- [Azure Fundamentals(AZ-900)を取得した時の勉強方法](https://qiita.com/yuyanz/items/6cd82fd7e01bed841083) — 1,645 views
+- [Azure Administrator Associate(AZ-104)合格体験記](https://qiita.com/yuyanz/items/d94871722193d2802e29) — 10,332 views
+- [もしも私がAVD監視をすることになったら](https://qiita.com/yuyanz/items/84e07aebb56728396e44) — 2,704 views
 
 </details>
 <!-- BLOG-POST-LIST:END -->
